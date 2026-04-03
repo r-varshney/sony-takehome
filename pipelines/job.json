@@ -1,0 +1,78 @@
+{
+  "name": "baseball-data-ingestion",
+  "description": "Ingest 5 baseball CSVs from S3 landing into curated Delta tables with DQ checks",
+  "format": "MULTI_TASK",
+  "tags": {
+    "team": "eng-data",
+    "app": "data-platform",
+    "env": "prod"
+  },
+  "job_clusters": [
+    {
+      "job_cluster_key": "ingestion-cluster",
+      "new_cluster": {
+        "spark_version": "15.4.x-scala2.12",
+        "node_type_id": "i3.xlarge",
+        "num_workers": 2,
+        "autotermination_minutes": 15,
+        "enable_elastic_disk": true,
+        "data_security_mode": "SINGLE_USER",
+        "aws_attributes": {
+          "instance_profile_arn": "{{DATABRICKS_JOB_INSTANCE_PROFILE_ARN}}",
+          "availability": "SPOT_WITH_FALLBACK",
+          "spot_bid_price_percent": 80,
+          "first_on_demand": 1
+        },
+        "spark_conf": {
+          "spark.databricks.delta.optimizeWrite.enabled": "true",
+          "spark.databricks.delta.autoCompact.enabled": "true",
+          "spark.sql.shuffle.partitions": "auto"
+        },
+        "custom_tags": {
+          "team": "eng-data",
+          "job": "baseball-ingestion",
+          "managed_by": "job-config"
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "task_key": "ingest_all_tables",
+      "description": "Read raw CSVs from S3, validate schema and DQ, write Delta to curated bucket",
+      "job_cluster_key": "ingestion-cluster",
+      "notebook_task": {
+        "notebook_path": "/pipelines/ingest_baseball",
+        "base_parameters": {
+          "landing_bucket": "{{LANDING_BUCKET}}",
+          "curated_bucket": "{{CURATED_BUCKET}}",
+          "env": "prod"
+        }
+      },
+      "timeout_seconds": 3600,
+      "retry_on_timeout": false
+    }
+  ],
+  "max_concurrent_runs": 1,
+  "email_notifications": {
+    "on_failure": ["eng-data@company.com"],
+    "on_success": [],
+    "no_alert_for_skipped_runs": true
+  },
+  "webhook_notifications": {
+    "on_failure": [
+      {
+        "id": "{{SLACK_WEBHOOK_ID}}"
+      }
+    ]
+  },
+  "health": {
+    "rules": [
+      {
+        "metric": "RUN_DURATION_SECONDS",
+        "op": "GREATER_THAN",
+        "value": 7200
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "autotermination_minutes": {
+    "type": "range",
+    "maxValue": 15,
+    "defaultValue": 10,
+    "hidden": false
+  },
+  "cluster_type": {
+    "type": "fixed",
+    "value": "job"
+  },
+  "node_type_id": {
+    "type": "allowlist",
+    "values": [
+      "i3.xlarge",
+      "i3.2xlarge",
+      "m5d.large",
+      "m5d.xlarge"
+    ],
+    "defaultValue": "i3.xlarge"
+  },
+  "driver_node_type_id": {
+    "type": "allowlist",
+    "values": [
+      "i3.xlarge",
+      "m5d.large"
+    ],
+    "defaultValue": "i3.xlarge"
+  },
+  "spark_version": {
+    "type": "regex",
+    "pattern": "^(1[3-9]|[2-9]\\d)\\..*lts.*$",
+    "defaultValue": "15.4.x-scala2.12"
+  },
+  "num_workers": {
+    "type": "range",
+    "minValue": 1,
+    "maxValue": 8,
+    "defaultValue": 2
+  },
+  "instance_pool_id": {
+    "type": "forbidden",
+    "hidden": false
+  },
+  "enable_elastic_disk": {
+    "type": "fixed",
+    "value": "true"
+  },
+  "data_security_mode": {
+    "type": "fixed",
+    "value": "SINGLE_USER"
+  },
+  "spark_conf.spark.databricks.cluster.profile": {
+    "type": "fixed",
+    "value": "singleNode",
+    "hidden": true
+  },
+  "custom_tags.team": {
+    "type": "fixed",
+    "value": "eng-data"
+  },
+  "custom_tags.managed_by": {
+    "type": "fixed",
+    "value": "cluster-policy"
+  }
+}

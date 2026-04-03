@@ -1,0 +1,19 @@
+# Copy this to terraform.tfvars and fill in your values before running plan/apply
+# Never commit terraform.tfvars to source control (add it to .gitignore)
+
+aws_region         = "us-west-2"
+environment        = "prod"
+app_name           = "data-platform"
+owner              = "eng-data"
+cost_center        = "1234"
+
+# Lifecycle controls
+raw_retention_days = 30    # transition landing objects to IA after N days
+raw_expire_days    = 90    # delete landing objects after N days
+
+# Budget alert — fires at 80% of this amount
+monthly_budget_usd  = 2000
+budget_alert_email  = "eng-data@company.com"
+
+# Databricks — update with real account ID
+databricks_account_id = "1234567890"

@@ -1,0 +1,24 @@
+{
+  "instance_pool_name": "data-platform-spot-pool",
+  "min_idle_instances": 0,
+  "max_capacity": 20,
+  "idle_instance_autotermination_minutes": 10,
+  "node_type_id": "i3.xlarge",
+  "aws_attributes": {
+    "availability": "SPOT_WITH_FALLBACK",
+    "spot_bid_price_percent": 80,
+    "zone_id": "us-west-2a"
+  },
+  "disk_spec": {
+    "disk_type": { "ebs_volume_type": "GENERAL_PURPOSE_SSD" },
+    "disk_count": 1,
+    "disk_size": 100
+  },
+  "preloaded_spark_versions": ["15.4.x-scala2.12"],
+  "custom_tags": {
+    "team": "eng-data",
+    "app": "data-platform",
+    "managed_by": "pool-config",
+    "CostCenter": "1234"
+  }
+}
